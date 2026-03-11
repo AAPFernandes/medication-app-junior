@@ -13,17 +13,17 @@ class ContraindicationChecker
       age_match     = rule.min_age.blank? || @age >= rule.min_age
       gender_match  = rule.gender.blank?  || rule.gender == @gender
       if keyword_match && age_match && gender_match
-      matched_labels << rule.result_label
+        matched_labels << rule.result_label
       end
     end
     if matched_labels.include?("contraindicated")
-  "contraindicated"
+      "contraindicated"
     elsif matched_labels.include?("caution")
-  "caution"
+      "caution"
     elsif matched_labels.include?("suitable")
-  "suitable"
+      "suitable"
     else
-  "unknown"
+      "unknown"
     end
   end
 end
