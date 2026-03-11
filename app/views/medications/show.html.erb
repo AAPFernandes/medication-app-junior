@@ -1,0 +1,42 @@
+﻿<p style="color: green"><%= notice %></p>
+
+<%= render @medication %>
+
+<h2>Check Contraindication</h2>
+<%= form_with url: medication_path(@medication), method: :get do %>
+  <div>
+    <label>Keywords</label>
+    <%= text_field_tag :keywords, params[:keywords] %>
+  </div>
+  <div>
+    <label>Age</label>
+    <%= number_field_tag :age, params[:age] %>
+  </div>
+  <div>
+    <label>Gender</label>
+    <%= select_tag :gender,
+        options_for_select([["Select...",""],["Male","m"],["Female","f"]], params[:gender]) %>
+  </div>
+  <%= hidden_field_tag :check, true %>
+  <div>
+    <%= submit_tag "Check" %>
+  </div>
+<% end %>
+
+<% if @result_label %>
+  <% if @result_label == "suitable" %>
+    <p>✅ Suitable</p>
+  <% elsif @result_label == "caution" %>
+    <p>⚠️ Caution</p>
+  <% elsif @result_label == "contraindicated" %>
+    <p>⛔ Contraindicated</p>
+  <% else %>
+    <p>❓ Unknown</p>
+  <% end %>
+<% end %>
+
+<div>
+  <%= link_to "Edit this medication", edit_medication_path(@medication) %> |
+  <%= link_to "Back to medications", medications_path %>
+  <%= button_to "Destroy this medication", @medication, method: :delete %>
+</div>
