@@ -16,5 +16,14 @@ class ContraindicationChecker
       matched_labels << rule.result_label
       end
     end
+    if matched_labels.include?("contraindicated")
+  "contraindicated"
+    elsif matched_labels.include?("caution")
+  "caution"
+    elsif matched_labels.include?("suitable")
+  "suitable"
+    else
+  "unknown"
+    end
   end
 end
