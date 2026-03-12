@@ -3,7 +3,7 @@
 <%= render @medication %>
 
 <h2>Check Contraindication</h2>
-<%= form_with url: medication_path(@medication), method: :get do %>
+<%= form_with url: check_contraindication_medication_path(@medication), method: :post do %>
   <div>
     <label>Keywords</label>
     <%= text_field_tag :keywords, params[:keywords] %>
@@ -17,18 +17,17 @@
     <%= select_tag :gender,
         options_for_select([["Select...",""],["Male","m"],["Female","f"]], params[:gender]) %>
   </div>
-  <%= hidden_field_tag :check, true %>
   <div>
     <%= submit_tag "Check" %>
   </div>
 <% end %>
 
-<% if @result_label %>
-  <% if @result_label == "suitable" %>
+<% if @result %>
+  <% if @result == "suitable" %>
     <p>✅ Suitable</p>
-  <% elsif @result_label == "caution" %>
+  <% elsif @result == "caution" %>
     <p>⚠️ Caution</p>
-  <% elsif @result_label == "contraindicated" %>
+  <% elsif @result == "contraindicated" %>
     <p>⛔ Contraindicated</p>
   <% else %>
     <p>❓ Unknown</p>
