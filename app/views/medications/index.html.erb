@@ -1,16 +1,17 @@
-<p style="color: green"><%= notice %></p>
+<% if notice %>
+  <p class="notice"><%= notice %></p>
+<% end %>
 
-<% content_for :title, "Medications" %>
-
-<h1>Medications</h1>
+<div class="page-header">
+  <h1>Medications</h1>
+  <%= link_to "+ New Medication", new_medication_path, class: "btn-primary" %>
+</div>
 
 <div id="medications">
   <% @medications.each do |medication| %>
     <%= render medication %>
-    <p>
-      <%= link_to "Show this medication", medication %>
-    </p>
+    <div style="text-align: right; margin-top: -6px; margin-bottom: 14px; padding-right: 4px;">
+      <%= link_to "View →", medication, style: "font-size: 13px; color: #0057a8;" %>
+    </div>
   <% end %>
 </div>
-
-<%= link_to "New medication", new_medication_path %>

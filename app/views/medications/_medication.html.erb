@@ -1,27 +1,14 @@
-<div id="<%= dom_id medication %>">
+<div id="<%= dom_id medication %>" class="medication-list-item">
   <div>
-    <strong>Name:</strong>
-    <%= medication.name %>
+    <div class="med-name"><%= medication.name %></div>
+    <div class="med-meta">PZN: <%= medication.pzn %> · <%= medication.manufacturer %></div>
   </div>
-
-  <div>
-    <strong>Pzn:</strong>
-    <%= medication.pzn %>
+  <div style="display: flex; align-items: center; gap: 16px;">
+    <span style="font-weight: 600; color: #1a2e44;">€<%= medication.price %></span>
+    <% if medication.available %>
+      <span class="badge-available">✓ In Stock</span>
+    <% else %>
+      <span class="badge-unavailable">✗ Unavailable</span>
+    <% end %>
   </div>
-
-  <div>
-    <strong>Manufacturer:</strong>
-    <%= medication.manufacturer %>
-  </div>
-
-  <div>
-    <strong>Price:</strong>
-    <%= medication.price %>
-  </div>
-
-  <div>
-    <strong>Available:</strong>
-    <%= medication.available %>
-  </div>
-
 </div>

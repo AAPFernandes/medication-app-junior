@@ -1,28 +1,17 @@
 ﻿class MedicationsController < ApplicationController
-  before_action :set_medication, only: %i[ show edit update destroy ]
-
+  before_action :set_medication, only: %i[ show edit update destroy check_contraindication  ]
   def index
     @medications = Medication.all
   end
 
   def show
-    @medication = Medication.find(params[:id])
-    if params[:check]
-      keywords = params[:keywords].to_s.downcase
-      age = params[:age].to_i
-      gender = params[:gender]
-      rules = ContraindicationRule.all
-      result = "unknown"
-      rules.each do |rule|
-        keyword_match = rule.keyword.blank? || keywords.include?(rule.keyword.downcase)
-        age_match = rule.min_age.blank? || age >= rule.min_age
-        gender_match = rule.gender.blank? || rule.gender == gender
-        if keyword_match && age_match && gender_match
-          result = rule.result_label
-        end
-      end
-      @result_label = result
-    end
+  end
+  def check_contraindication
+    keywords = params[:keywords]
+    age      = params[:age].to_i
+    gender   = params[:gender]
+    @result = ContraindicationChecker.new(keywords, age, gender).call
+    render :show
   end
 
   def new

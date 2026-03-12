@@ -1,42 +1,59 @@
-﻿<p style="color: green"><%= notice %></p>
-
-<%= render @medication %>
-
-<h2>Check Contraindication</h2>
-<%= form_with url: medication_path(@medication), method: :get do %>
-  <div>
-    <label>Keywords</label>
-    <%= text_field_tag :keywords, params[:keywords] %>
-  </div>
-  <div>
-    <label>Age</label>
-    <%= number_field_tag :age, params[:age] %>
-  </div>
-  <div>
-    <label>Gender</label>
-    <%= select_tag :gender,
-        options_for_select([["Select...",""],["Male","m"],["Female","f"]], params[:gender]) %>
-  </div>
-  <%= hidden_field_tag :check, true %>
-  <div>
-    <%= submit_tag "Check" %>
-  </div>
+﻿<% if notice %>
+  <p class="notice"><%= notice %></p>
 <% end %>
 
-<% if @result_label %>
-  <% if @result_label == "suitable" %>
-    <p>✅ Suitable</p>
-  <% elsif @result_label == "caution" %>
-    <p>⚠️ Caution</p>
-  <% elsif @result_label == "contraindicated" %>
-    <p>⛔ Contraindicated</p>
-  <% else %>
-    <p>❓ Unknown</p>
+<div class="card medication-header">
+  <div class="medication-details">
+    <div class="detail-item"><strong>Name</strong><br><%= @medication.name %></div>
+    <div class="detail-item"><strong>PZN</strong><br><%= @medication.pzn %></div>
+    <div class="detail-item"><strong>Manufacturer</strong><br><%= @medication.manufacturer %></div>
+    <div class="detail-item"><strong>Price</strong><br>€<%= @medication.price %></div>
+    <div class="detail-item">
+      <strong>Availability</strong><br>
+      <% if @medication.available %>
+        <span class="badge-available">✓ In Stock</span>
+      <% else %>
+        <span class="badge-unavailable">✗ Unavailable</span>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="card form-section">
+  <h2>Contraindication Check</h2>
+  <%= form_with url: check_contraindication_medication_path(@medication), method: :post do %>
+    <div class="form-group">
+      <label>Patient Conditions / Keywords</label>
+      <%= text_field_tag :keywords, params[:keywords], placeholder: "e.g. pregnancy, kidney, hypertension" %>
+    </div>
+    <div class="form-group">
+      <label>Patient Age</label>
+      <%= number_field_tag :age, params[:age], placeholder: "e.g. 45" %>
+    </div>
+    <div class="form-group">
+      <label>Gender</label>
+      <%= select_tag :gender,
+          options_for_select([["Select...", ""], ["Male", "m"], ["Female", "f"]], params[:gender]) %>
+    </div>
+    <%= submit_tag "Check Contraindication", class: "btn-check" %>
   <% end %>
-<% end %>
 
-<div>
-  <%= link_to "Edit this medication", edit_medication_path(@medication) %> |
-  <%= link_to "Back to medications", medications_path %>
-  <%= button_to "Destroy this medication", @medication, method: :delete %>
+  <% if @result %>
+    <% if @result == "suitable" %>
+      <div class="result-label result-suitable">✅ Suitable</div>
+    <% elsif @result == "caution" %>
+      <div class="result-label result-caution">⚠️ Caution</div>
+    <% elsif @result == "contraindicated" %>
+      <div class="result-label result-contraindicated">⛔ Contraindicated</div>
+    <% else %>
+      <div class="result-label result-unknown">❓ Unknown</div>
+    <% end %>
+  <% end %>
+</div>
+
+<div class="actions">
+  <%= link_to "← Back to medications", medications_path %>
+  <%= link_to "Edit", edit_medication_path(@medication) %>
+  <%= button_to "Delete", @medication, method: :delete, class: "btn-danger",
+      form: { data: { turbo_confirm: "Are you sure?" } } %>
 </div>
