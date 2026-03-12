@@ -40,13 +40,13 @@
 
   <% if @result %>
     <% if @result == "suitable" %>
-      <div class="result-label result-suitable">✅ Suitable for this patient</div>
+      <div class="result-label result-suitable">✅ Suitable</div>
     <% elsif @result == "caution" %>
-      <div class="result-label result-caution">⚠️ Use with Caution</div>
+      <div class="result-label result-caution">⚠️ Caution</div>
     <% elsif @result == "contraindicated" %>
       <div class="result-label result-contraindicated">⛔ Contraindicated</div>
     <% else %>
-      <div class="result-label result-unknown">❓ No matching rules found</div>
+      <div class="result-label result-unknown">❓ Unknown</div>
     <% end %>
   <% end %>
 </div>
