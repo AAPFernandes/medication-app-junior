@@ -1,12 +1,10 @@
-<% content_for :title, "Editing medication" %>
-
-<h1>Editing medication</h1>
+<div class="edit-header">
+  <h1>Edit Medication</h1>
+</div>
 
 <%= render "form", medication: @medication %>
 
-<br>
-
-<div>
-  <%= link_to "Show this medication", @medication %> |
-  <%= link_to "Back to medications", medications_path %>
+<div class="actions" style="margin-top: 16px;">
+  <%= link_to "← Back to medications", medications_path %>
+  <%= link_to "View", @medication %>
 </div>
