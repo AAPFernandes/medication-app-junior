@@ -1,6 +1,6 @@
 ﻿class MedicationsController < ApplicationController
-  before_action :set_medication, only: %i[ show edit update destroy ]
-
+  before_action :set_medication, only: %i[ show edit update destroy check_contraindication  ]
+  before_action :check_contraindication
   def index
     @medications = Medication.all
   end
